@@ -1,0 +1,286 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#6a11cb,#8e2de2);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.screen{
+display:none;
+width:100%;
+justify-content:center;
+align-items:center;
+}
+
+.screen.active{
+display:flex;
+animation:fade .5s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.card{
+width:430px;
+background:#fff;
+border-radius:25px;
+padding:30px;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+text-align:center;
+}
+
+.logo{
+font-size:60px;
+margin-bottom:10px;
+}
+
+h1{
+color:#7b2ff7;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#666;
+margin-bottom:25px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin:20px 0;
+}
+
+.box{
+background:#f3ecff;
+padding:15px;
+border-radius:15px;
+}
+
+.box span{
+display:block;
+font-size:24px;
+font-weight:bold;
+color:#7b2ff7;
+}
+
+.box p{
+font-size:14px;
+color:#666;
+margin-top:5px;
+}
+
+input,
+select{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:2px solid #ddd;
+border-radius:12px;
+font-size:16px;
+outline:none;
+transition:.3s;
+}
+
+input:focus,
+select:focus{
+border-color:#7b2ff7;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:none;
+border-radius:12px;
+background:#7b2ff7;
+color:#fff;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+background:#6820d4;
+}/* ===========================
+   Task List
+=========================== */
+
+#taskList{
+list-style:none;
+margin-top:20px;
+padding:0;
+}
+
+#taskList li{
+background:#f8f5ff;
+border-left:6px solid #7b2ff7;
+padding:15px;
+margin-bottom:12px;
+border-radius:14px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:.3s;
+word-break:break-word;
+}
+
+#taskList li:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 18px rgba(0,0,0,.1);
+}
+
+.completed{
+opacity:.6;
+text-decoration:line-through;
+}
+
+.task-buttons{
+display:flex;
+gap:8px;
+}
+
+.doneBtn{
+background:#22c55e;
+width:45px;
+height:45px;
+padding:0;
+}
+
+.deleteBtn{
+background:#ef4444;
+width:45px;
+height:45px;
+padding:0;
+}
+
+/* ===========================
+   Sections
+=========================== */
+
+.section{
+margin-top:25px;
+}
+
+.section h2{
+margin-bottom:12px;
+color:#555;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+}
+
+.buttons button{
+background:#ede4ff;
+color:#6b21d6;
+}
+
+.buttons button.active{
+background:#7b2ff7;
+color:white;
+}
+
+/* ===========================
+   Message
+=========================== */
+
+#message{
+margin-top:20px;
+padding:15px;
+background:#efe5ff;
+border-radius:12px;
+font-weight:bold;
+color:#6b21d6;
+}
+
+/* ===========================
+   Danger Button
+=========================== */
+
+#clearTasks{
+background:#ef4444;
+}
+
+#clearTasks:hover{
+background:#dc2626;
+}
+
+/* ===========================
+   Dark Mode
+=========================== */
+
+.dark{
+background:#18181b;
+}
+
+.dark .card{
+background:#27272a;
+color:white;
+}
+
+.dark input,
+.dark select{
+background:#3f3f46;
+border-color:#555;
+color:white;
+}
+
+.dark #taskList li{
+background:#3f3f46;
+color:white;
+}
+
+.dark .box{
+background:#3f3f46;
+}
+
+.dark .buttons button{
+background:#444;
+color:white;
+}
+
+.dark #message{
+background:#3f3f46;
+color:white;
+}
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media(max-width:600px){
+
+.card{
+width:100%;
+padding:20px;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+}
